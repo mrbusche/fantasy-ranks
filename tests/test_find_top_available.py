@@ -1,6 +1,8 @@
 import json
 from unittest.mock import patch
 
+import pytest
+
 from fantasy_ranks.find_top_available import (
     find_available_for_league,
     find_team_players_with_rankings,
@@ -36,6 +38,15 @@ def test_is_player_owned_handles_normalized_and_defense_names():
     assert is_player_owned({'name': 'Marvin Harrison Jr.', 'position': 'WR'}, {'Marvin Harrison'})
     assert is_player_owned({'name': 'San Francisco 49ers D/ST', 'position': 'D/ST'}, {'San Francisco 49ers'})
     assert not is_player_owned({'name': 'Josh Allen', 'position': 'QB'}, {'Patrick Mahomes'})
+
+
+@pytest.mark.parametrize(('roster_name', 'ranking_name'), [('Cam Ward', 'Cameron Ward'), ('Cameron Ward', 'Cam Ward')])
+def test_ward_alias_is_owned_and_receives_ranking(roster_name, ranking_name):
+    rankings = [{'name': ranking_name, 'position': 'QB', 'team': 'TEN', 'rank': 10}]
+    roster = {'Team A': [{'name': roster_name, 'position': 'QB', 'proTeam': 'TEN'}]}
+
+    assert find_available_for_league(rankings, {roster_name}) == []
+    assert find_team_players_with_rankings('Team A', roster, rankings)[0]['rank'] == 10
 
 
 def test_find_available_for_league_sorts_and_limits_results():

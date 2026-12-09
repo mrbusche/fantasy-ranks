@@ -65,6 +65,7 @@ NAME_REPLACEMENTS = {
     'tetairoa mcmillan': 'tet mcmillan',
     'zonovan knight': 'bam knight',
     'kenny gainwell': 'kenneth gainwell',
+    'cameron ward': 'cam ward',
 }
 
 
