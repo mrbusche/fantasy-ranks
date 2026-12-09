@@ -33,6 +33,7 @@ def test_normalize_name():
     assert normalize_name('Kenneth Walker III') == 'kenneth walker'
     assert normalize_name('Tetairoa McMillan') == 'tet mcmillan'
     assert normalize_name('Kenny Gainwell') == 'kenneth gainwell'
+    assert normalize_name('Cameron Ward') == normalize_name('Cam Ward')
     assert normalize_name("De'Von Achane") == 'devon achane'
 
 
